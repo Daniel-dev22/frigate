@@ -9,7 +9,7 @@
     "count_one": "{{count}} Etikett",
     "count_other": "{{count}} Etiketter"
   },
-  "filter": "Filter",
+  "filter": "Filtrera",
   "zones": {
     "label": "Zoner",
     "all": {
@@ -91,7 +91,9 @@
     "title": "Igenkända Registreringsskyltar",
     "loadFailed": "Misslyckades med att ladda igenkända registreringsskyltar.",
     "placeholder": "Skriv för att söka registreringsskyltar…",
-    "loading": "Laddar igenkända registreringsskyltar…"
+    "loading": "Laddar igenkända registreringsskyltar…",
+    "selectAll": "Välj alla",
+    "clearAll": "Rensa alla"
   },
   "more": "Flera filter",
   "reset": {
@@ -131,5 +133,9 @@
   },
   "zoneMask": {
     "filterBy": "Filtrera på zonmaskering"
+  },
+  "attributes": {
+    "label": "Klassificeringsattribut",
+    "all": "Alla attribut"
   }
 }

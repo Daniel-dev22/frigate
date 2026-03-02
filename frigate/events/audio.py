@@ -34,7 +34,7 @@ from frigate.data_processing.real_time.audio_transcription import (
     AudioTranscriptionRealTimeProcessor,
 )
 from frigate.ffmpeg_presets import parse_preset_input
-from frigate.log import LogPipe, redirect_output_to_logger
+from frigate.log import LogPipe, suppress_stderr_during
 from frigate.object_detection.base import load_labels
 from frigate.util.builtin import get_ffmpeg_arg_list
 from frigate.util.process import FrigateProcess
@@ -43,7 +43,7 @@ from frigate.video import start_or_restart_ffmpeg, stop_ffmpeg
 try:
     from tflite_runtime.interpreter import Interpreter
 except ModuleNotFoundError:
-    from tensorflow.lite.python.interpreter import Interpreter
+    from ai_edge_litert.interpreter import Interpreter
 
 
 logger = logging.getLogger(__name__)
@@ -95,6 +95,12 @@ class AudioProcessor(FrigateProcess):
         self.cameras = cameras
         self.config = config
 
+    def run(self) -> None:
+        self.pre_run_setup(self.config.logger)
+        audio_threads: list[AudioEventMaintainer] = []
+
+        threading.current_thread().name = "process:audio_manager"
+
         if self.config.audio_transcription.enabled:
             self.transcription_model_runner = AudioTranscriptionModelRunner(
                 self.config.audio_transcription.device,
@@ -102,12 +108,6 @@ class AudioProcessor(FrigateProcess):
             )
         else:
             self.transcription_model_runner = None
-
-    def run(self) -> None:
-        self.pre_run_setup(self.config.logger)
-        audio_threads: list[AudioEventMaintainer] = []
-
-        threading.current_thread().name = "process:audio_manager"
 
         if len(self.cameras) == 0:
             return
@@ -180,7 +180,7 @@ class AudioEventMaintainer(threading.Thread):
         )
         self.detection_publisher = DetectionPublisher(DetectionTypeEnum.audio.value)
 
-        if self.camera_config.audio_transcription.enabled_in_config:
+        if self.config.audio_transcription.enabled:
             # init the transcription processor for this camera
             self.transcription_processor = AudioTranscriptionRealTimeProcessor(
                 config=self.config,
@@ -367,17 +367,17 @@ class AudioEventMaintainer(threading.Thread):
 
 
 class AudioTfl:
-    @redirect_output_to_logger(logger, logging.DEBUG)
     def __init__(self, stop_event: threading.Event, num_threads=2):
         self.stop_event = stop_event
         self.num_threads = num_threads
         self.labels = load_labels("/audio-labelmap.txt", prefill=521)
-        self.interpreter = Interpreter(
-            model_path="/cpu_audio_model.tflite",
-            num_threads=self.num_threads,
-        )
-
-        self.interpreter.allocate_tensors()
+        # Suppress TFLite delegate creation messages that bypass Python logging
+        with suppress_stderr_during("tflite_interpreter_init"):
+            self.interpreter = Interpreter(
+                model_path="/cpu_audio_model.tflite",
+                num_threads=self.num_threads,
+            )
+            self.interpreter.allocate_tensors()
 
         self.tensor_input_details = self.interpreter.get_input_details()
         self.tensor_output_details = self.interpreter.get_output_details()

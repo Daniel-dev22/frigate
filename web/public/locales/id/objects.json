@@ -16,5 +16,16 @@
   "horse": "Kuda",
   "goat": "Kambing",
   "sheep": "Domba",
-  "bird": "Burung"
+  "bird": "Burung",
+  "street_sign": "Rambu Jalan",
+  "stop_sign": "Tanda Stop",
+  "parking_meter": "Parkir Meter",
+  "bench": "Kursi",
+  "cow": "Sapi",
+  "elephant": "Gajah",
+  "bear": "Beruang",
+  "zebra": "Zebra",
+  "giraffe": "Jerapah",
+  "hat": "Topi",
+  "backpack": "Tas"
 }

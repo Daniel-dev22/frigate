@@ -7,7 +7,7 @@
       "label": "Ištrinti Kamerų Grupę",
       "confirm": {
         "title": "Patvirtinti ištrynimą",
-        "desc": "Ar tikrai norite ištrinti šią kamerų grupę <em>{{name}}</em>?"
+        "desc": "Esate įsitikinę, kad norite ištrinti šią kamerų grupę <em>{{name}}</em>?"
       }
     },
     "name": {
@@ -66,7 +66,8 @@
           "desc": "Šį nustatymą naudoti tik jei jūsų kameros tiesioginėje transliacijoje matomi spalvų neatitikimai arba matoma įstriža linija dešinėje vaizdo pusėje.",
           "label": "Suderinamumo rėžimas"
         }
-      }
+      },
+      "birdseye": "Birdseye"
     }
   },
   "debug": {
@@ -76,7 +77,7 @@
       "showOptions": "Rodyti Pasirinkimus",
       "hideOptions": "Slėpti Pasirinkimus"
     },
-    "boundingBox": "Ribojantis Kvadratas",
+    "boundingBox": "Apribojantis Stačiakampis",
     "timestamp": "Laiko žymė",
     "zones": "Zonos",
     "mask": "Maskuotė",

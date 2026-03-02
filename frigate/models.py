@@ -80,6 +80,14 @@ class Recordings(Model):
     regions = IntegerField(null=True)
 
 
+class ExportCase(Model):
+    id = CharField(null=False, primary_key=True, max_length=30)
+    name = CharField(index=True, max_length=100)
+    description = TextField(null=True)
+    created_at = DateTimeField()
+    updated_at = DateTimeField()
+
+
 class Export(Model):
     id = CharField(null=False, primary_key=True, max_length=30)
     camera = CharField(index=True, max_length=20)
@@ -88,6 +96,12 @@ class Export(Model):
     video_path = CharField(unique=True)
     thumb_path = CharField(unique=True)
     in_progress = BooleanField()
+    export_case = ForeignKeyField(
+        ExportCase,
+        null=True,
+        backref="exports",
+        column_name="export_case_id",
+    )
 
 
 class ReviewSegment(Model):
@@ -133,7 +147,20 @@ class User(Model):
         default="admin",
     )
     password_hash = CharField(null=False, max_length=120)
+    password_changed_at = DateTimeField(null=True)
     notification_tokens = JSONField()
+
+    @classmethod
+    def get_allowed_cameras(
+        cls, role: str, roles_dict: dict[str, list[str]], all_camera_names: set[str]
+    ) -> list[str]:
+        if role not in roles_dict:
+            return []  # Invalid role grants no access
+        allowed = roles_dict[role]
+        if not allowed:  # Empty list means all cameras
+            return list(all_camera_names)
+
+        return [cam for cam in allowed if cam in all_camera_names]
 
 
 class Trigger(Model):

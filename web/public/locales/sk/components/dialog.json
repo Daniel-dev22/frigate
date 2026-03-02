@@ -53,12 +53,13 @@
     "export": "Exportovať",
     "selectOrExport": "Vybrať pre Export",
     "toast": {
-      "success": "Export úspešne spustený. Súbor nájdete v adresári /exports.",
+      "success": "Export bol úspešne spustený. Súbor si pozrite na stránke exportov.",
       "error": {
         "failed": "Chyba spustenia exportu: {{error}}",
         "endTimeMustAfterStartTime": "Čas konca musí byť po čase začiatku",
         "noVaildTimeSelected": "Nie je vybrané žiadne platné časové obdobie"
-      }
+      },
+      "view": "Zobraziť"
     },
     "fromTimeline": {
       "saveExport": "Uložiť Export",
@@ -108,10 +109,16 @@
     "button": {
       "export": "Exportovať",
       "markAsReviewed": "Označiť ako skontrolované",
-      "deleteNow": "Odstrániť teraz"
+      "deleteNow": "Odstrániť teraz",
+      "markAsUnreviewed": "Označiť ako neskontrolované"
     }
   },
   "imagePicker": {
-    "selectImage": "Výber miniatúry sledovaného objektu"
+    "selectImage": "Výber miniatúry sledovaného objektu",
+    "search": {
+      "placeholder": "Hľadať podľa štítku alebo podštítku..."
+    },
+    "noImages": "Pre tuto kameru sa nenašli žiadne miniatúry",
+    "unknownLabel": "Uložený obrázok spúšťača"
   }
 }

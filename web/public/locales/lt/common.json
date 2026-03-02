@@ -78,7 +78,11 @@
     "formattedTimestampFilename": {
       "12hour": "MM-dd-yy-h-mm-ss-a",
       "24hour": "MM-dd-yy-HH-mm-ss"
-    }
+    },
+    "inProgress": "Apdorojama",
+    "invalidStartTime": "Netinkamas pradžios laikas",
+    "invalidEndTime": "Netinkamas pabaigos laikas",
+    "never": "Niekada"
   },
   "unit": {
     "speed": {
@@ -88,10 +92,24 @@
     "length": {
       "feet": "pėdos",
       "meters": "metrai"
+    },
+    "data": {
+      "kbps": "kB/s",
+      "mbps": "MB/s",
+      "gbps": "GB/s",
+      "kbph": "kB/val",
+      "mbph": "MB/val",
+      "gbph": "GB/val"
     }
   },
   "label": {
-    "back": "Eiti atgal"
+    "back": "Eiti atgal",
+    "hide": "Slėpti {{item}}",
+    "show": "Rodyti {{item}}",
+    "ID": "ID",
+    "none": "Nėra",
+    "all": "Visi",
+    "other": "Kiti"
   },
   "button": {
     "apply": "Pritaikyti",
@@ -128,7 +146,8 @@
     "export": "Eksportuoti",
     "deleteNow": "Trinti Dabar",
     "next": "Kitas",
-    "off": "OFF"
+    "off": "OFF",
+    "continue": "Tęsti"
   },
   "menu": {
     "system": "Sistema",
@@ -229,7 +248,8 @@
       "logout": "atsijungti",
       "setPassword": "Nustatyti Slaptažodi"
     },
-    "uiPlayground": "UI Playground"
+    "uiPlayground": "UI Playground",
+    "classification": "Klasifikavimas"
   },
   "toast": {
     "copyUrlToClipboard": "URL nukopijuotas į atmintį.",
@@ -270,5 +290,17 @@
     "desc": "Puslapis nerastas"
   },
   "selectItem": "Pasirinkti {{item}}",
-  "readTheDocumentation": "Skaityti dokumentaciją"
+  "readTheDocumentation": "Skaityti dokumentaciją",
+  "information": {
+    "pixels": "{{area}}px"
+  },
+  "list": {
+    "two": "{{0}} ir {{1}}",
+    "many": "{{items}}, ir {{last}}",
+    "separatorWithSpace": ", "
+  },
+  "field": {
+    "optional": "Pasirinktinis",
+    "internalID": "Vidinį ID Frigate naudoja konfiguracijoje ir duombazėje"
+  }
 }

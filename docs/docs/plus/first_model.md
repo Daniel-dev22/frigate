@@ -24,6 +24,8 @@ You will receive an email notification when your Frigate+ model is ready.
 Models available in Frigate+ can be used with a special model path. No other information needs to be configured because it fetches the remaining config from Frigate+ automatically.
 
 ```yaml
+detectors: ...
+
 model:
   path: plus://<your_model_id>
 ```
@@ -31,6 +33,12 @@ model:
 :::note
 
 Model IDs are not secret values and can be shared freely. Access to your model is protected by your API key.
+
+:::
+
+:::tip
+
+When setting the plus model id, all other fields should be removed as these are configured automatically with the Frigate+ model config
 
 :::
 

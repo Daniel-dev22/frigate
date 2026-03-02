@@ -87,7 +87,11 @@
     "formattedTimestampMonthDayYear": {
       "12hour": "MMM d, yyyy",
       "24hour": "MMM d, yyyy"
-    }
+    },
+    "inProgress": "En progreso",
+    "invalidStartTime": "Hora de inicio no válida",
+    "invalidEndTime": "Hora de finalización no válida",
+    "never": "Nunca"
   },
   "menu": {
     "settings": "Ajustes",
@@ -148,7 +152,9 @@
       "lt": "Lietuvių (Lituano)",
       "bg": "Български (Búlgaro)",
       "gl": "Galego (Gallego)",
-      "id": "Bahasa Indonesia (Indonesio)"
+      "id": "Bahasa Indonesia (Indonesio)",
+      "ur": "اردو (Urdu)",
+      "hr": "Hrvatski (Croata)"
     },
     "appearance": "Apariencia",
     "darkMode": {
@@ -188,7 +194,8 @@
     "review": "Revisar",
     "explore": "Explorar",
     "uiPlayground": "Zona de pruebas de la interfaz de usuario",
-    "faceLibrary": "Biblioteca de rostros"
+    "faceLibrary": "Biblioteca de rostros",
+    "classification": "Clasificación"
   },
   "unit": {
     "speed": {
@@ -198,6 +205,14 @@
     "length": {
       "meters": "Metros",
       "feet": "Pies"
+    },
+    "data": {
+      "kbps": "kB/s",
+      "mbps": "MB/s",
+      "gbps": "GB/s",
+      "kbph": "kB/hora",
+      "mbph": "MB/hora",
+      "gbph": "GB/hora"
     }
   },
   "button": {
@@ -235,7 +250,8 @@
     "enabled": "Habilitado",
     "saving": "Guardando…",
     "exitFullscreen": "Salir de pantalla completa",
-    "on": "ENCENDIDO"
+    "on": "ENCENDIDO",
+    "continue": "Continuar"
   },
   "toast": {
     "save": {
@@ -248,7 +264,13 @@
     "copyUrlToClipboard": "URL copiada al portapapeles."
   },
   "label": {
-    "back": "Volver atrás"
+    "back": "Volver atrás",
+    "hide": "Ocultar {{item}}",
+    "show": "Mostrar {{item}}",
+    "ID": "ID",
+    "none": "Ninguno",
+    "all": "Todas",
+    "other": "Otro"
   },
   "role": {
     "title": "Rol",
@@ -279,5 +301,17 @@
     "desc": "Página no encontrada"
   },
   "selectItem": "Seleccionar {{item}}",
-  "readTheDocumentation": "Leer la documentación"
+  "readTheDocumentation": "Leer la documentación",
+  "information": {
+    "pixels": "{{area}}px"
+  },
+  "list": {
+    "two": "{{0}} y {{1}}",
+    "many": "{{items}}, y {{last}}",
+    "separatorWithSpace": ", "
+  },
+  "field": {
+    "optional": "Opcional",
+    "internalID": "La ID interna que usa Frigate en la configuración y en la base de datos"
+  }
 }
